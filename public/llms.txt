@@ -26,6 +26,15 @@ TV Time shut down on 15 July 2026. Voltface provides a 100% client-side browser 
 - Alias (EN): https://www.voltface.app/tv-time-alternative
 - Alias (FR): https://www.voltface.app/fr/alternative-tv-time
 
+## Series Watch-Time & Evenings Calculator
+
+Honest whole-episode TV series watch-time calculator: estimates total runtime, whole episodes per evening, total evenings needed, and calendar weeks at your pace, with 12 iconic show presets linking directly to their Voltface dossiers.
+
+- Watch-time calculator (EN): https://www.voltface.app/calculateur
+- Calculateur de durée de série (FR): https://www.voltface.app/fr/calculateur
+- Aliases (EN): https://www.voltface.app/watch-time-calculator, https://www.voltface.app/binge-calculator
+- Aliases (FR): https://www.voltface.app/fr/calculateur-duree-serie, https://www.voltface.app/fr/combien-de-temps
+
 ## Curated Decision Hubs (EN)
 
 - All selections: https://www.voltface.app/selections

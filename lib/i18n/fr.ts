@@ -1634,6 +1634,61 @@ export const FR = {
   'share.caption': 'saison par saison',
   'share.legendMine': 'mes notes · le public en gris',
   'share.legendPublic': 'notes du public TMDB',
+
+  // --- Calculateur de duree et de soirees ----------------------------------
+  'nav.calculator': 'Calculateur de durée',
+  'home.calculator': 'Calculer le nombre de soirées d’une série →',
+  'calc.metaTitle': 'Calculateur de durée de série : combien de soirées pour finir une série ?',
+  'calc.metaDescription':
+    'Calculateur de durée de série honnête en épisodes entiers : estimez les heures totales, le nombre de soirées et les semaines nécessaires pour finir une série.',
+  'calc.title': 'Combien de soirées pour finir une série ?',
+  'calc.lede':
+    'Un épisode ne se coupe pas en deux quand l’heure tourne. Ce calculateur compte en épisodes entiers pour dire combien de soirées une série demande vraiment.',
+  'calc.presets.title': 'Séries repères',
+  'calc.presets.subtitle':
+    'Cliquez sur une série pour charger son nombre d’épisodes et sa durée moyenne.',
+  'calc.presets.meta': '{episodes} ép. · {minutes} min · {status}',
+  'calc.presets.openDossier': 'Ouvrir la fiche {title} sur Voltface →',
+  'calc.inputs.title': 'Votre rythme',
+  'calc.inputs.episodes': 'Nombre d’épisodes',
+  'calc.inputs.episodeMinutes': 'Durée moyenne d’un épisode (min)',
+  'calc.inputs.eveningMinutes': 'Temps disponible par soirée (min)',
+  'calc.inputs.eveningsPerWeek': 'Soirées par semaine',
+  'calc.inputs.minUnit': '{n} min',
+  'calc.inputs.perWeekUnit.one': '{n} soirée / sem.',
+  'calc.inputs.perWeekUnit.other': '{n} soirées / sem.',
+  'calc.results.title': 'Le verdict en épisodes entiers',
+  'calc.results.totalRuntime': 'Durée totale',
+  'calc.results.hoursMinutes': '{h} h {m} min',
+  'calc.results.hoursOnly': '{h} h',
+  'calc.results.minutesOnly': '{m} min',
+  'calc.results.perEvening': 'Par soirée',
+  'calc.results.episodesPerEvening.one': '{n} épisode',
+  'calc.results.episodesPerEvening.other': '{n} épisodes',
+  'calc.results.minutesPerEvening': '{m} min par soirée',
+  'calc.results.eveningsNeeded': 'Soirées nécessaires',
+  'calc.results.eveningsValue.one': '{n} soirée',
+  'calc.results.eveningsValue.other': '{n} soirées',
+  'calc.results.calendarDuration': 'Durée au calendrier',
+  'calc.results.weeksOnly.one': '{n} semaine',
+  'calc.results.weeksOnly.other': '{n} semaines',
+  'calc.results.weeksAndEvenings': '{weeks} et {evenings}',
+  'calc.results.underWeek': 'Moins d’une semaine',
+  'calc.results.approxDays.one': '~ {n} jour',
+  'calc.results.approxDays.other': '~ {n} jours',
+  'calc.results.exceedsBudget':
+    'Un seul épisode ({episode} min) dépasse votre budget de {budget} min de {overflow} min : il faut compter 1 soirée par épisode.',
+  'calc.share.copy': 'Copier le calcul',
+  'calc.share.copied': 'Résumé copié dans le presse-papiers.',
+  'calc.share.lineWithShow':
+    '{title} ({episodes} ép. × {episodeMin} min) : {runtime}, soit {evenings} ({perEvening}/soir, {duration} à {pace}/sem.) — {url}',
+  'calc.share.lineCustom':
+    'Série de {episodes} ép. × {episodeMin} min : {runtime}, soit {evenings} ({perEvening}/soir, {duration} à {pace}/sem.) — {url}',
+  'calc.method.title': 'Pourquoi compter en épisodes entiers ?',
+  'calc.method.body':
+    'Diviser la durée totale par votre temps du soir sous-estime presque toujours le résultat. Avec des épisodes de 50 minutes et 90 minutes par soirée, vous regardez un épisode par soir, pas 1,8. Voltface applique cette règle sur toutes ses fiches séries.',
+  'calc.links.selections': 'Parcourir les sélections terminées →',
+  'calc.links.convert': 'Importer mon historique TV Time ou Trakt →',
 } as const;
 
 /**

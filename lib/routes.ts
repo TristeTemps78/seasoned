@@ -56,6 +56,11 @@ export function seriesPath(id: string, locale: Locale = DEFAULT_LOCALE): string 
   return pathIn(`/serie/${id}`, locale);
 }
 
+/** Chemin du calculateur de duree et de soirees. */
+export function calculatorPath(locale: Locale = DEFAULT_LOCALE): string {
+  return pathIn('/calculateur', locale);
+}
+
 /**
  * Parse a `/serie/[id]` parameter, accepting numeric IDs (`95480`) and readable
  * slug URLs (`95480-slow-horses`) while rejecting traversal or invalid strings.

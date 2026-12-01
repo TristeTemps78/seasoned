@@ -17,7 +17,7 @@ import { Icon } from '@/app/components/Icon';
 import { AuthProvider } from '@/app/auth/AuthProvider';
 import { JournalSync } from '@/app/components/JournalSync';
 import { localeTag, t, type Locale } from '@/lib/i18n';
-import { pathIn } from '@/lib/routes';
+import { calculatorPath, pathIn } from '@/lib/routes';
 import { instrumentSans, newsreader, plexMono } from '@/app/fonts';
 
 /**
@@ -245,6 +245,9 @@ export function SiteChrome({ locale, Messages, children }: {
             <p className="flex flex-wrap gap-x-4">
               <Link href={pathIn('/convertir', locale)} className="tap-line hover:text-(--color-text)">
                 {t(locale, 'nav.convert')}
+              </Link>
+              <Link href={calculatorPath(locale)} className="tap-line hover:text-(--color-text)">
+                {t(locale, 'nav.calculator')}
               </Link>
               <Link href={pathIn('/selections', locale)} className="tap-line hover:text-(--color-text)">
                 {t(locale, 'hubs.directoryTitle')}

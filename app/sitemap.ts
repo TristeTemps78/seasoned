@@ -91,6 +91,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: languagesOf('/convertir'),
     },
     {
+      url: `${base}/calculateur`,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      alternates: languagesOf('/calculateur'),
+    },
+    {
       url: `${base}/selections`,
       changeFrequency: 'weekly',
       priority: 0.85,

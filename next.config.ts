@@ -29,6 +29,10 @@ const nextConfig: NextConfig = {
       { source: '/alternative-tv-time', destination: '/convertir', permanent: true },
       { source: '/fr/alternative-tv-time', destination: '/fr/convertir', permanent: true },
       { source: '/fr/tv-time-alternative', destination: '/fr/convertir', permanent: true },
+      { source: '/watch-time-calculator', destination: '/calculateur', permanent: true },
+      { source: '/binge-calculator', destination: '/calculateur', permanent: true },
+      { source: '/fr/calculateur-duree-serie', destination: '/fr/calculateur', permanent: true },
+      { source: '/fr/combien-de-temps', destination: '/fr/calculateur', permanent: true },
     ];
   },
 

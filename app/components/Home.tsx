@@ -18,7 +18,7 @@ import { ResumeStrip } from '@/app/components/ResumeStrip';
 import { DEFAULT_LOCALE, t, type Locale, type MessageKey } from '@/lib/i18n';
 import { DECISION_HUBS, hubPath } from '@/lib/hubs';
 import { serializeJsonLd } from '@/lib/jsonld';
-import { pathIn, seriesPath } from '@/lib/routes';
+import { calculatorPath, pathIn, seriesPath } from '@/lib/routes';
 import { PRODUCT_NAME, siteUrl } from '@/lib/site';
 
 /** L'accueil, dans une langue. Reutilise tel quel par la route francaise. */
@@ -156,12 +156,18 @@ export async function Home({ locale }: { readonly locale: Locale }) {
             </li>
           ))}
         </ul>
-        <p>
+        <p className="flex flex-wrap gap-x-4 gap-y-1">
           <Link
             href={pathIn('/selections', locale)}
             className="meta tap-line hover:text-(--color-text)"
           >
             {t(locale, 'hubs.allLink')}
+          </Link>
+          <Link
+            href={calculatorPath(locale)}
+            className="meta tap-line hover:text-(--color-text)"
+          >
+            {t(locale, 'home.calculator')}
           </Link>
         </p>
       </section>
