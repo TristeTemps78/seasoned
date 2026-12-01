@@ -15,8 +15,11 @@ import { PosterRail } from '@/app/components/PosterRail';
 import { DiscoverReviews } from '@/app/components/DiscoverReviews';
 import { StatusBadge } from '@/app/components/StatusBadge';
 import { ResumeStrip } from '@/app/components/ResumeStrip';
-import { t, type Locale } from '@/lib/i18n';
+import { DEFAULT_LOCALE, t, type Locale, type MessageKey } from '@/lib/i18n';
+import { DECISION_HUBS, hubPath } from '@/lib/hubs';
+import { serializeJsonLd } from '@/lib/jsonld';
 import { pathIn, seriesPath } from '@/lib/routes';
+import { PRODUCT_NAME, siteUrl } from '@/lib/site';
 
 /** L'accueil, dans une langue. Reutilise tel quel par la route francaise. */
 export async function Home({ locale }: { readonly locale: Locale }) {
@@ -45,9 +48,31 @@ export async function Home({ locale }: { readonly locale: Locale }) {
   // Huit, parce que la rangee de tete a quatre colonnes : onze y laisseraient une derniere
   // ligne de trois. Les rangees denses en rendent six et gardent leurs douze.
   const rest = waiting.filter((item) => item !== featured).slice(0, 8);
+  const base = siteUrl();
+  const homeUrl = locale === DEFAULT_LOCALE ? base : `${base}${pathIn('/', locale)}`;
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: PRODUCT_NAME,
+    url: homeUrl,
+    inLanguage: locale,
+    description: t(locale, 'meta.description'),
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${base}${pathIn('/recherche', locale)}?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+  };
 
   return (
     <div className="space-y-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd) }}
+      />
       {/* ⚠️ Compact **a dessein**. La premiere version occupait la hauteur entiere d'un
           ecran de 800 px pour trois lignes de texte : on arrivait sur le produit sans voir
           une seule serie. Or les series **sont** le produit, et l'accueil doit prouver ce
@@ -118,6 +143,28 @@ export async function Home({ locale }: { readonly locale: Locale }) {
         series={onTheAir}
         locale={locale}
       />
+
+      <section className="band" aria-label={t(locale, 'hubs.sectionTitle')}>
+        <h2 className="row-title">{t(locale, 'hubs.sectionTitle')}</h2>
+        <p className="meta">{t(locale, 'hubs.sectionSubtitle')}</p>
+        <ul className="flex flex-wrap gap-2">
+          {DECISION_HUBS.map((hub) => (
+            <li key={hub.id}>
+              <Link href={hubPath(hub, locale)} className="btn">
+                {t(locale, `hub.${hub.id}.label` as MessageKey)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <Link
+            href={pathIn('/selections', locale)}
+            className="meta tap-line hover:text-(--color-text)"
+          >
+            {t(locale, 'hubs.allLink')}
+          </Link>
+        </p>
+      </section>
 
       {/* 🔴 **Rien ne menait aux ecrits des autres.** `<Reviews />` n'etait monte qu'a une
           ligne du depot — la fiche serie — donc lire quelqu'un supposait de savoir d'avance

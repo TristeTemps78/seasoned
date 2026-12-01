@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import {
   alsoByCreators,
   backdropDimensions,
@@ -29,7 +29,7 @@ import { judgeCurrentSeason } from '@/src/domain/current-season';
 import { findEntryPoint } from '@/src/domain/entry-point';
 import { stopPointAdvice } from '@/src/domain/stop-point';
 import { serializeJsonLd } from '@/lib/jsonld';
-import { alternatesFor } from '@/lib/routes';
+import { alternatesFor, parseSeriesParam, seriesPath } from '@/lib/routes';
 import { TmdbError } from '@/src/catalog/tmdb';
 import { starsFromTen } from '@/src/domain/rating-scale';
 import { MAX_STARS } from '@/src/domain/types';
@@ -96,14 +96,16 @@ interface PageProps {
  * de succes. Une URL inventee devenait ainsi une page indexable — de quoi remplir
  * l'index de pages vides.
  */
-function isValidSeriesId(id: string): boolean {
-  return /^[0-9]+$/.test(id);
-}
-
-async function load(id: string, locale: Locale) {
-  if (!isValidSeriesId(id)) return { kind: 'missing' as const };
+async function load(rawId: string, locale: Locale) {
+  const parsed = parseSeriesParam(rawId);
+  if (parsed === undefined) return { kind: 'missing' as const };
   try {
-    return { kind: 'ok' as const, data: await getSeriesPageData(id, new Date(), locale) };
+    return {
+      kind: 'ok' as const,
+      id: parsed.id,
+      hasSlug: parsed.hasSlug,
+      data: await getSeriesPageData(parsed.id, new Date(), locale),
+    };
   } catch (error) {
     if (error instanceof TmdbError && error.status === 404) {
       return { kind: 'missing' as const };
@@ -118,33 +120,39 @@ async function load(id: string, locale: Locale) {
  * Exportee pour que la route francaise (`app/fr/serie/[id]`) serve **exactement** la
  * meme page dans une autre langue, au lieu d'en entretenir une copie qui divergera.
  */
-export async function seriesMetadata(id: string, locale: Locale): Promise<Metadata> {
-  const loaded = await load(id, locale);
+export async function seriesMetadata(rawId: string, locale: Locale): Promise<Metadata> {
+  const loaded = await load(rawId, locale);
   if (loaded.kind !== 'ok') return { title: t(locale, 'series.unavailableTitle') };
 
+  const id = loaded.id;
   const { detail, seasons, status, episodeCount, totalRuntimeMinutes } = loaded.data;
   const started = year(detail.firstAirDate);
-
-  // La description est ecrite pour la page de resultats d'un moteur : elle repond
-  // immediatement aux deux questions qu'on pose a une serie — ou elle en est, et
-  // combien elle coute. C'est le canal d'acquisition n°1.
-  const parts = [
-    statusLabel(status.status, translatorFor(locale)).toLowerCase(),
-    tn(locale, 'series.seasons', seasons.rateable.length),
-    tn(locale, 'series.episodes', episodeCount),
-    ...(totalRuntimeMinutes !== undefined
-      ? [formatCommitment(totalRuntimeMinutes, translatorFor(locale))]
-      : []),
-  ];
+  const tr = translatorFor(locale);
+  const statusText = statusLabel(status.status, tr).toLowerCase();
+  const seasonsText = tn(locale, 'series.seasons', seasons.rateable.length);
+  const episodesText = tn(locale, 'series.episodes', episodeCount);
+  const commitment =
+    totalRuntimeMinutes !== undefined
+      ? t(locale, 'series.metaCommitment', {
+          duration: formatCommitment(totalRuntimeMinutes, tr),
+          evenings: tn(locale, 'series.metaEvenings', Math.max(1, Math.round(totalRuntimeMinutes / 120))),
+        })
+      : '';
 
   const slowHorses = id === '95480';
-  const defaultTitle = started !== undefined ? `${detail.title} (${started})` : detail.title;
+  const datedTitle = started !== undefined ? `${detail.title} (${started})` : detail.title;
   const title = slowHorses
-    ? `${detail.title} : ${t(locale, 'series.slowHorses.titleSuffix')}`
-    : defaultTitle;
+    ? t(locale, 'series.slowHorses.title', { title: detail.title })
+    : t(locale, 'series.metaTitle', { title: datedTitle });
   const description = slowHorses
     ? t(locale, 'series.slowHorses.description')
-    : `${detail.title} — ${parts.join(', ')}.`;
+    : t(locale, 'series.metaDescription', {
+        title: detail.title,
+        status: statusText,
+        seasons: seasonsText,
+        episodes: episodesText,
+        commitment,
+      });
   const image = posterUrl(detail.posterPath, 'w500');
   // Canonique **de cette langue**, et declaration reciproque des autres. Pointer toutes
   // les canoniques vers l'anglais reviendrait a demander la desindexation du francais.
@@ -180,10 +188,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return seriesMetadata(id, DEFAULT_LOCALE);
 }
 
-export async function SeriesView({ id, locale }: {
+export async function SeriesView({ id: rawId, locale }: {
   readonly id: string;
   readonly locale: Locale;
 }) {
+  const parsed = parseSeriesParam(rawId);
+  if (parsed === undefined) notFound();
+  if (parsed.hasSlug) permanentRedirect(seriesPath(parsed.id, locale));
+  const id = parsed.id;
   const loaded = await load(id, locale);
 
   if (loaded.kind === 'missing') notFound();
@@ -329,20 +341,18 @@ export async function SeriesView({ id, locale }: {
         <div className="show-lede space-y-4">
           <div>
             {/* `.hero-title` : sur une image de 1248 px, les 1,75 rem de `.page-title` se
-                perdent. */}
-            <h1 className="hero-title">
-              {detail.title}
-              {started !== undefined ? (
-                <span className="ml-2 font-normal text-(--color-muted)">{started}</span>
-              ) : null}
-            </h1>
+                perdent. L'annee vit hors du `<h1>` pour ne pas coller `Slow Horses2022`. */}
+            <h1 className="hero-title">{detail.title}</h1>
             {duration !== undefined ? (
               <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm text-(--color-muted)">
+                {started !== undefined ? <span className="numeric">{started} ·</span> : null}
                 <span>{t(locale, 'stat.commitment')}</span>
                 <strong className="numeric text-base text-(--color-text)">
                   ~ {duration}
                 </strong>
               </p>
+            ) : started !== undefined ? (
+              <p className="meta mt-2 numeric">{started}</p>
             ) : null}
             {detail.originalTitle !== undefined && detail.originalTitle !== detail.title ? (
               <p className="meta mt-2">{detail.originalTitle}</p>

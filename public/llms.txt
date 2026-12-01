@@ -1,0 +1,57 @@
+# Voltface
+
+> Decision-first TV series tracker and catalogue in English and French. Free, ad-free, local-first in the browser with optional account sync, and open JSON/CSV import and export.
+
+Voltface answers the questions viewers actually ask before starting or resuming a TV series:
+- **Real production status**: distinguishes actively airing shows, normal hiatuses, silent shows awaiting renewal (with exact months elapsed), ended shows, and cancelled shows.
+- **Time commitment**: estimates total hours and evenings before you start, plus remaining time from where you stopped.
+- **Season-by-season trajectory**: surfaces quality curves and drop-off seasons without spoilers.
+- **No lock-in**: works locally without an account and imports/exports JSON and CSV with TMDB identifiers.
+
+## Core Pages (English & French)
+
+- Home (EN): https://www.voltface.app/
+- Accueil (FR): https://www.voltface.app/fr
+- Browse catalogue (EN): https://www.voltface.app/parcourir
+- Parcourir le catalogue (FR): https://www.voltface.app/fr/parcourir
+- Public lists (EN): https://www.voltface.app/listes
+- Listes publiques (FR): https://www.voltface.app/fr/listes
+
+## TV Time Alternative & History Importer
+
+TV Time shut down on 15 July 2026. Voltface provides a 100% client-side browser importer for TV Time, Trakt, Simkl, and any JSON or CSV export containing TMDB IDs, with an instant shareable export summary card and full JSON/CSV exportability.
+
+- TV Time alternative & importer (EN): https://www.voltface.app/convertir
+- Alternative à TV Time & import (FR): https://www.voltface.app/fr/convertir
+- Alias (EN): https://www.voltface.app/tv-time-alternative
+- Alias (FR): https://www.voltface.app/fr/alternative-tv-time
+
+## Curated Decision Hubs (EN)
+
+- All selections: https://www.voltface.app/selections
+- Short completed series (25 min or less): https://www.voltface.app/selections/short-completed-series
+- Completed crime & thriller series: https://www.voltface.app/selections/completed-crime-series
+- Completed sci-fi & fantasy series: https://www.voltface.app/selections/completed-scifi-series
+- Completed drama series: https://www.voltface.app/selections/completed-drama-series
+- Completed comedy series: https://www.voltface.app/selections/completed-comedy-series
+- Completed animated series: https://www.voltface.app/selections/completed-animation-series
+- Long completed epics (46 min+): https://www.voltface.app/selections/long-completed-series
+- Currently airing series: https://www.voltface.app/selections/currently-airing-series
+
+## Sélections curatées (FR)
+
+- Toutes les sélections : https://www.voltface.app/fr/selections
+- Séries courtes terminées (25 min ou moins) : https://www.voltface.app/fr/selections/mini-series-terminees
+- Séries policières et thrillers terminés : https://www.voltface.app/fr/selections/policier-termine
+- Séries de science-fiction et fantastique terminées : https://www.voltface.app/fr/selections/science-fiction-terminee
+- Séries dramatiques terminées : https://www.voltface.app/fr/selections/drame-termine
+- Séries comiques terminées : https://www.voltface.app/fr/selections/comedie-terminee
+- Séries d'animation terminées : https://www.voltface.app/fr/selections/animation-terminee
+- Grandes séries terminées (46 min et plus) : https://www.voltface.app/fr/selections/grandes-series-terminees
+- Séries en cours de diffusion : https://www.voltface.app/fr/selections/en-cours
+
+## Series Pages
+
+- Pattern (EN): https://www.voltface.app/serie/{tmdb_id}
+- Modèle (FR): https://www.voltface.app/fr/serie/{tmdb_id}
+- Sitemap: https://www.voltface.app/sitemap.xml

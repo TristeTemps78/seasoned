@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { browse } from '@/lib/catalog';
 import { DEFAULT_LOCALE, t, tn, type Locale } from '@/lib/i18n';
+import { DECISION_HUBS, hubPath } from '@/lib/hubs';
 import { Menu } from '@/app/components/Menu';
 import { PageHeader } from '@/app/components/PageHeader';
 import { SeriesCard } from '@/app/components/SeriesCard';
 import { EmptyState } from '@/app/components/EmptyState';
-import { pathIn } from '@/lib/routes';
+import { alternatesFor, pathIn } from '@/lib/routes';
 import {
   ALL_BROWSE_GENRES,
   ALL_BROWSE_LENGTHS,
@@ -150,18 +152,28 @@ function readDecade(raw: string | undefined): number | undefined {
   return DECADES.find((d) => d === n);
 }
 
-export function browseMetadata(locale: Locale): Metadata {
+export function browseMetadata(locale: Locale, filtered = false): Metadata {
+  if (filtered) {
+    return {
+      title: t(locale, 'browse.title'),
+      // Filtered/paginated facet combinations stay out of the index so crawl budget
+      // stays focused on `/serie/*` and curated `/selections/*` hubs.
+      robots: { index: false, follow: true },
+    };
+  }
   return {
     title: t(locale, 'browse.title'),
-    // Comme la recherche : ce sont des pages de resultats, pas du contenu. Le SEO vit sur
-    // `/serie/*`, et faire explorer la combinatoire des facettes gaspillerait le budget de
-    // crawl qui doit y aller. `follow` reste vrai : les liens vers les fiches comptent.
-    robots: { index: false, follow: true },
+    description: t(locale, 'browse.lede'),
+    alternates: alternatesFor('/parcourir', locale),
   };
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  return browseMetadata(DEFAULT_LOCALE);
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const filtered = Boolean(
+    params.genre || params.annees || params.tri || params.etat || params.duree || params.page,
+  );
+  return browseMetadata(DEFAULT_LOCALE, filtered);
 }
 
 export async function BrowseView({ params, locale }: {
@@ -303,6 +315,14 @@ export async function BrowseView({ params, locale }: {
           </button>
         </form>
       </PageHeader>
+
+      <nav className="flex flex-wrap items-center gap-2" aria-label={t(locale, 'hubs.sectionTitle')}>
+        {DECISION_HUBS.map((hub) => (
+          <Link key={hub.id} href={hubPath(hub, locale)} className="btn">
+            {t(locale, `hub.${hub.id}.label` as MessageKey)}
+          </Link>
+        ))}
+      </nav>
 
       {results.length === 0 ? (
         /* ⚠️ Le vide **de la combinaison**, jamais celui du catalogue. Les deux gestes qui en

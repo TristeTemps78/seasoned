@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, isLocale, type Locale } from '@/lib/i18n/engine';
 import { useT } from '@/app/i18n/LocaleProvider';
 import { languageLinks } from '@/lib/routes';
+import { translateHubPath } from '@/lib/hubs';
 
 /**
  * Changer de langue, explicitement.
@@ -63,20 +64,23 @@ export function LanguagePicker() {
        */}
       {languageLinks(bare === '/' ? '/' : bare, current)
         .filter((link) => !link.current)
-        .map((link) => (
-          <Link
-            key={link.locale}
-            href={link.href}
-            // `hrefLang` dit au navigateur et aux moteurs ce qu'il y a au bout du lien.
-            hrefLang={link.locale}
-            // ⚠️ `.nav-target` : « FR » et « EN » faisaient 15 et 16 px de cote, mesures le
-            // 2026-08-13. Deux mots de deux lettres n'ont pas de cible naturelle — il faut la
-            // leur donner, comme a l'icone du compte juste a cote.
-            className="nav-target inline-flex items-center justify-center text-(--color-muted) hover:text-(--color-text)"
-          >
-            {link.locale.toUpperCase()}
-          </Link>
-        ))}
+        .map((link) => {
+          const href = translateHubPath(bare, link.locale) ?? link.href;
+          return (
+            <Link
+              key={link.locale}
+              href={href}
+              // `hrefLang` dit au navigateur et aux moteurs ce qu'il y a au bout du lien.
+              hrefLang={link.locale}
+              // ⚠️ `.nav-target` : « FR » et « EN » faisaient 15 et 16 px de cote, mesures le
+              // 2026-08-13. Deux mots de deux lettres n'ont pas de cible naturelle — il faut la
+              // leur donner, comme a l'icone du compte juste a cote.
+              className="nav-target inline-flex items-center justify-center text-(--color-muted) hover:text-(--color-text)"
+            >
+              {link.locale.toUpperCase()}
+            </Link>
+          );
+        })}
     </nav>
   );
 }

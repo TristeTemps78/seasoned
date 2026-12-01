@@ -6,6 +6,7 @@ import { PageHeader } from '@/app/components/PageHeader';
 import { FaceDiscovery } from '@/app/components/FaceDiscovery';
 import { PosterRail } from '@/app/components/PosterRail';
 import { discover } from '@/lib/catalog';
+import { alternatesFor } from '@/lib/routes';
 
 /**
  * La face « Mes listes ».
@@ -23,8 +24,8 @@ export const revalidate = 86_400;
 export function listsMetadata(locale: Locale): Metadata {
   return {
     title: t(locale, 'listsPage.title'),
-    // Vide pour un robot : le contenu depend du compte qui regarde.
-    robots: { index: false, follow: false },
+    description: t(locale, 'listsPage.intro'),
+    alternates: alternatesFor('/listes', locale),
   };
 }
 

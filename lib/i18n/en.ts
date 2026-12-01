@@ -174,6 +174,66 @@ export const EN: Readonly<Record<keyof typeof FR, string>> = {
   'browse.genre.sciFi': 'Sci-fi & fantasy',
   'browse.genre.war': 'War & politics',
   'browse.genre.western': 'Western',
+  'hubs.directoryTitle': 'Series selections',
+  'hubs.directoryLede':
+    'Curated starting points built around real decisions: completed shows, short episodes, crime, sci-fi, drama, comedy, animation, and what is airing now.',
+  'hubs.sectionTitle': 'Browse by selection',
+  'hubs.sectionSubtitle': 'Finished shows, short runs, and what is currently airing.',
+  'hubs.allLink': 'All selections →',
+  'hubs.browseMore': 'Refine this selection in the catalogue →',
+  'hubs.otherTitle': 'More selections',
+  'hubs.otherAria': 'Other series selections',
+  'hubs.emptyTitle': 'Selection temporarily unavailable',
+  'hubs.emptyBody':
+    'The catalogue is not responding for this selection right now. Try browsing with your own filters.',
+  'hub.short_completed.label': 'Short completed series',
+  'hub.short_completed.title': 'Best short completed TV series (25 min or less)',
+  'hub.short_completed.description':
+    'Finished TV series with episodes of 25 minutes or less: a real ending, light watch time, and season-by-season curves on Voltface.',
+  'hub.short_completed.lede':
+    'Completed shows with short episodes (25 min or under) when you want a real ending without a six-month commitment.',
+  'hub.completed_crime.label': 'Completed crime & thriller',
+  'hub.completed_crime.title': 'Best completed crime and thriller TV series',
+  'hub.completed_crime.description':
+    'Finished crime dramas and thrillers ranked by rating: check total watch time, season drop-offs, and where to stream.',
+  'hub.completed_crime.lede':
+    'Crime shows that already wrapped up, ranked by viewer rating — with real watch time before you start.',
+  'hub.completed_scifi.label': 'Completed sci-fi',
+  'hub.completed_scifi.title': 'Best completed sci-fi and fantasy TV series',
+  'hub.completed_scifi.description':
+    'Finished sci-fi and fantasy shows with a known ending: estimated watch time, season trajectory, and streaming availability.',
+  'hub.completed_scifi.lede':
+    'Sci-fi and fantasy worlds that reached their final episode — no cliffhangers waiting years for renewal.',
+  'hub.completed_drama.label': 'Completed drama',
+  'hub.completed_drama.title': 'Best completed drama TV series to watch in full',
+  'hub.completed_drama.description':
+    'Finished prestige and drama series: compare episode counts, total hours, and season-by-season quality curves on Voltface.',
+  'hub.completed_drama.lede':
+    'Complete dramas from pilot to finale, so you know the exact time commitment before pressing play.',
+  'hub.completed_comedy.label': 'Completed comedy',
+  'hub.completed_comedy.title': 'Best completed comedy TV series',
+  'hub.completed_comedy.description':
+    'Finished comedy shows ranked by rating: total watch time, episode counts, and how well they hold up across seasons.',
+  'hub.completed_comedy.lede':
+    'Completed comedies from start to finish, ready to watch without worrying about sudden cancellation.',
+  'hub.completed_animation.label': 'Completed animation',
+  'hub.completed_animation.title': 'Best completed animated TV series',
+  'hub.completed_animation.description':
+    'Finished animated series and anime: verify season counts, total watch time, season ratings, and where to stream.',
+  'hub.completed_animation.lede':
+    'Complete animated series with honest episode counts, estimated watch time, and season-by-season curves.',
+  'hub.long_completed.label': 'Long completed epics',
+  'hub.long_completed.title': 'Best completed long-episode TV epics (46 min+)',
+  'hub.long_completed.description':
+    'Finished prestige series with episodes of 46 minutes or more: estimate your evenings and check the quality curve before starting.',
+  'hub.long_completed.lede':
+    'Completed series with feature-length or hour-long episodes (46 min+) for settling into a full story with an ending.',
+  'hub.currently_airing.label': 'Currently airing',
+  'hub.currently_airing.title': 'TV series currently airing new episodes',
+  'hub.currently_airing.description':
+    'Popular TV shows releasing new episodes right now: real airing status, catch-up watch time, and upcoming dates.',
+  'hub.currently_airing.lede':
+    'What is genuinely airing right now — follow along week to week or measure how long it takes to catch up.',
   'tags.title': 'My words',
   'tags.why': 'Sorted by you, for you.',
   'tags.why.shared': 'Sorted by you, and shown on your profile.',
@@ -862,7 +922,13 @@ export const EN: Readonly<Record<keyof typeof FR, string>> = {
   'progress.noKnownNext': 'No later episode listed yet.',
   'progress.noRemaining': 'No remaining episodes among those listed.',
   'progress.remainingEstimate': 'Estimated time left: {time}',
-  'series.slowHorses.titleSuffix': 'Season 6: episodes and watch time',
+  'series.slowHorses.title': '{title}: Season 6 episodes and watch time',
+  'series.metaTitle': '{title}: watch time, episodes & status',
+  'series.metaDescription':
+    '{title} ({status}): {seasons}, {episodes}{commitment}. Check if it is finished, how long it takes to watch, season ratings and where to stream.',
+  'series.metaCommitment': ', ~{duration} ({evenings})',
+  'series.metaEvenings.one': '~{n} evening',
+  'series.metaEvenings.other': '~{n} evenings',
   'series.slowHorses.description': 'Slow Horses season 6 has six episodes. See the Apple TV dates, the estimated watch time for the series and where to pick up, without spoilers.',
   'series.slowHorses.sectionTitle': 'Slow Horses season 6, spoiler-free',
   'series.slowHorses.sectionBody': 'Season 6 has six episodes, released on Apple TV from September 16 to October 21, 2026. It continues the story: if you finished season 5, pick up at S6E1. The estimated watch time at the top of this page is for the series, not just season 6.',
@@ -961,9 +1027,12 @@ export const EN: Readonly<Record<keyof typeof FR, string>> = {
   'backup.merged.one': 'Merged. Your library now holds {n} series.',
   'backup.merged.other': 'Merged. Your library now holds {n} series.',
 
-  'convert.title': 'Bring your history with you',
+  'convert.metaTitle': 'TV Time alternative: import your TV Time, Trakt or Simkl export',
+  'convert.metaDescription':
+    'Looking for a TV Time alternative? Import your TV Time export, Trakt or Simkl file (JSON or CSV) directly in your browser — free, no ads, no account needed, and fully exportable.',
+  'convert.title': 'TV Time alternative — bring your history with you',
   'convert.lede':
-    'TV Time shut down on 15 July 2026, and twenty-six million people lost their history with it. If you saved a file — from TV Time, Trakt, Simkl, or anywhere else — you can drop it here.',
+    'TV Time shut down on 15 July 2026. If you saved a TV Time export, Trakt, Simkl, or any JSON or CSV file, drop it here to import your shows in your browser — free, no ads, and no lock-in.',
   'convert.aria': 'Import',
   'convert.pick': 'Choose a file',
   'convert.local':
@@ -987,6 +1056,71 @@ export const EN: Readonly<Record<keyof typeof FR, string>> = {
   'convert.mergeTitle': 'Importing adds, it does not replace',
   'convert.mergeBody':
     'Importing on a device you already use erases nothing you did there. You can import several files in a row.',
+  'convert.stepsTitle': 'How to import a TV Time, Trakt or Simkl export',
+  'convert.step1.name': 'Locate your export file',
+  'convert.step1.text':
+    'Grab your TV Time GDPR export, Trakt or Simkl export, or any JSON/CSV file containing a TMDB identifier column.',
+  'convert.step2.name': 'Drop the file above',
+  'convert.step2.text':
+    'Click "Choose a file": Voltface parses it locally in your browser without requiring an account and merges it with anything already in your library.',
+  'convert.step3.name': 'Review your summary card and open your library',
+  'convert.step3.text':
+    'Copy or download your export summary card, check any titles skipped for missing a TMDB ID, and continue tracking in your library.',
+  'convert.compareTitle': 'Voltface vs other TV Time alternatives',
+  'convert.compareIntro':
+    'An honest side-by-side comparison with TV Time, Trakt, Simkl and Serializd on what keeps your watch history yours.',
+  'convert.compare.criterion': 'Feature',
+  'convert.compare.row.free': 'Free & no ads',
+  'convert.compare.row.portability': 'Open import & export (no lock-in)',
+  'convert.compare.row.noAccount': 'Works without an account',
+  'convert.compare.row.bilingual': 'Full English & French support',
+  'convert.compare.row.decision': 'Real status, total watch time & drop-off before starting',
+  'convert.compare.voltface.free': 'Yes, free & ad-free',
+  'convert.compare.tvtime.free': 'Shut down (July 2026)',
+  'convert.compare.trakt.free': 'Freemium (paid VIP)',
+  'convert.compare.simkl.free': 'Freemium (paid VIP)',
+  'convert.compare.serializd.free': 'Free (supporter tier)',
+  'convert.compare.voltface.portability': 'JSON/CSV import + full JSON & CSV export',
+  'convert.compare.tvtime.portability': 'Export only before shutdown',
+  'convert.compare.trakt.portability': 'Full export tied to VIP / API',
+  'convert.compare.simkl.portability': 'Import & export available',
+  'convert.compare.serializd.portability': 'Limited export',
+  'convert.compare.voltface.noAccount': 'Yes, local-first in browser',
+  'convert.compare.tvtime.noAccount': 'Account required',
+  'convert.compare.trakt.noAccount': 'Account required',
+  'convert.compare.simkl.noAccount': 'Account required',
+  'convert.compare.serializd.noAccount': 'Account required',
+  'convert.compare.voltface.bilingual': 'Yes (full EN & FR)',
+  'convert.compare.tvtime.bilingual': 'Multilingual',
+  'convert.compare.trakt.bilingual': 'English-first',
+  'convert.compare.simkl.bilingual': 'English-first',
+  'convert.compare.serializd.bilingual': 'English only',
+  'convert.compare.voltface.decision': 'Yes: hiatus months, total hours, season curve',
+  'convert.compare.tvtime.decision': 'Basic tracking',
+  'convert.compare.trakt.decision': 'Basic tracking',
+  'convert.compare.simkl.decision': 'Basic tracking',
+  'convert.compare.serializd.decision': 'Tracking & reviews',
+  'convert.summary.title': 'Your export summary',
+  'convert.summary.subtitle': 'Computed locally in your browser — no account needed.',
+  'convert.summary.series': 'Series imported',
+  'convert.summary.episodes': 'Episodes logged',
+  'convert.summary.watchTime': 'Estimated watch time',
+  'convert.summary.evenings.one': '~{n} evening',
+  'convert.summary.evenings.other': '~{n} evenings',
+  'convert.summary.completedDropped': 'Completed / dropped',
+  'convert.summary.completedDroppedValue': '{completed} completed · {dropped} dropped',
+  'convert.summary.noEpisodes': 'Episodes not listed',
+  'convert.summary.copy': 'Copy summary',
+  'convert.summary.copied': 'Summary copied.',
+  'convert.summary.download': 'Download card (PNG)',
+  'convert.summary.downloaded': 'PNG card saved.',
+  'convert.summary.openLibrary': 'Open my library →',
+  'convert.summary.shareLine':
+    'My TV export summary on Voltface: {series} series, {episodes} episodes ({time}, {evenings}), {completed} completed · {dropped} dropped — {url}',
+  'convert.summary.shareLineShort':
+    'My TV export summary on Voltface: {series} series imported ({completed} completed · {dropped} dropped) — {url}',
+  'convert.summary.cardCaption': 'Your TV export summary',
+  'convert.summary.cardIncluding': 'Including: {titles}',
 
   'calendar.aria': 'Calendar',
   'calendar.title': 'Returns, in my calendar',

@@ -9,7 +9,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES, localeTag } from '../lib/i18n';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../lib/i18n';
 import { alternatesFor, languageLinks, localePrefix, pathIn, seriesPath } from '../lib/routes';
 import { handleFromPath } from '../src/domain/handles';
 
@@ -50,15 +50,23 @@ describe('alternates — la reciprocite, qui est la seule chose qui compte', () 
     // Google ignore tout le bloc.
     for (const locale of SUPPORTED_LOCALES) {
       const { languages } = alternatesFor('/serie/1396', locale);
-      expect(languages[localeTag(locale)]).toBe(seriesPath('1396', locale));
+      expect(languages[locale]).toBe(seriesPath('1396', locale));
     }
+  });
+
+  it('utilise les codes generiques fr et en (pas fr-FR ni en-US)', () => {
+    const { languages } = alternatesFor('/serie/1396', 'en');
+    expect(languages['fr']).toBe('/fr/serie/1396');
+    expect(languages['en']).toBe('/serie/1396');
+    expect(languages['fr-FR']).toBeUndefined();
+    expect(languages['en-US']).toBeUndefined();
   });
 
   it('chaque langue declare toutes les autres, dans les deux sens', () => {
     for (const from of SUPPORTED_LOCALES) {
       const { languages } = alternatesFor('/serie/1396', from);
       for (const to of SUPPORTED_LOCALES) {
-        expect(languages[localeTag(to)], `${from} doit pointer vers ${to}`).toBe(
+        expect(languages[to], `${from} doit pointer vers ${to}`).toBe(
           seriesPath('1396', to),
         );
       }
@@ -70,8 +78,8 @@ describe('alternates — la reciprocite, qui est la seule chose qui compte', () 
     // bonne cle et pointer vers deux adresses differentes.
     for (const a of SUPPORTED_LOCALES) {
       for (const b of SUPPORTED_LOCALES) {
-        const fromA = alternatesFor('/serie/1396', a).languages[localeTag(b)];
-        const fromB = alternatesFor('/serie/1396', b).languages[localeTag(b)];
+        const fromA = alternatesFor('/serie/1396', a).languages[b];
+        const fromB = alternatesFor('/serie/1396', b).languages[b];
         expect(fromA).toBe(fromB);
       }
     }

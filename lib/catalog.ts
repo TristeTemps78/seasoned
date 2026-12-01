@@ -422,7 +422,7 @@ export async function browse(
   page = 1,
   locale: Locale = DEFAULT_LOCALE,
 ): Promise<{ readonly items: readonly SeriesSummary[]; readonly hasMore: boolean }> {
-  const key = `browse:${query.genre ?? ''}:${query.decade ?? ''}:${query.sort ?? ''}:${query.run ?? ''}:${page}`;
+  const key = `browse:${query.genre ?? ''}:${query.decade ?? ''}:${query.sort ?? ''}:${query.run ?? ''}:${query.length ?? ''}:${page}`;
   try {
     const all = await throughDiscover(keyIn(locale, key), () =>
       getProvider(locale).browse(query, page),

@@ -42,17 +42,45 @@
 
 import {
   asImported,
+  completionCount,
   EMPTY_JOURNAL,
   journalKey,
   mergeJournals,
   parseJournal,
+  seriesEntries,
   setPosition,
   setSeasonRating,
   setSnapshot,
   setWanted,
   type Journal,
 } from './journal';
+import { buildTally } from './tally';
 import { ALL_STARS, type Stars } from './types';
+
+/** Default average episode length in minutes when an export omits runtime data. */
+const DEFAULT_EPISODE_MINUTES = 42;
+/** Standard two-hour evening block for estimating evenings watched. */
+const MINUTES_PER_EVENING = 120;
+
+export interface ImportSummary {
+  readonly series: number;
+  readonly episodes: number;
+  readonly estimatedMinutes: number;
+  readonly evenings: number;
+  readonly completed: number;
+  readonly dropped: number;
+  readonly titles: readonly string[];
+}
+
+const EMPTY_SUMMARY: ImportSummary = {
+  series: 0,
+  episodes: 0,
+  estimatedMinutes: 0,
+  evenings: 0,
+  completed: 0,
+  dropped: 0,
+  titles: [],
+};
 
 /** D'ou vient ce que l'on vient de lire. */
 export type ImportSource =
@@ -97,6 +125,7 @@ export interface ImportOutcome {
    * d'auditer un fichier.
    */
   readonly missed: readonly string[];
+  readonly summary: ImportSummary;
 }
 
 /** Les cles ou un identifiant TMDB se cache, tous exports confondus. */
@@ -181,6 +210,9 @@ interface Found {
   readonly title?: string;
   readonly seasonNumber?: number;
   readonly episodeNumber?: number;
+  readonly episodesWatched?: number;
+  readonly runtimeMinutes?: number;
+  readonly status?: 'completed' | 'dropped';
   readonly stars?: Stars;
 }
 
@@ -213,6 +245,7 @@ function scan(value: unknown, path: string, found: Found[], depth = 0): void {
       ...(title !== undefined ? { title } : {}),
       ...pickPosition(merged),
       ...pickRating(merged),
+      ...pickStats(merged),
     });
     // On ne redescend pas dans un noeud deja pris : ses sous-objets decriraient la
     // meme serie, et on la compterait deux fois.
@@ -236,6 +269,39 @@ function pickPosition(node: Record<string, unknown>): Partial<Found> {
 function pickRating(node: Record<string, unknown>): Partial<Found> {
   const stars = toStars(node['rating'] ?? node['score'] ?? node['user_rating'] ?? node['my_rating']);
   return stars !== undefined ? { stars } : {};
+}
+
+function parseWatchStatus(value: unknown): 'completed' | 'dropped' | undefined {
+  if (typeof value !== 'string') return undefined;
+  const normalized = value
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  if (['completed', 'complete', 'finished', 'watched', 'ended', 'terminee'].includes(normalized)) {
+    return 'completed';
+  }
+  if (['dropped', 'abandoned', 'stopped', 'abandonnee'].includes(normalized)) {
+    return 'dropped';
+  }
+  return undefined;
+}
+
+function pickStats(node: Record<string, unknown>): Partial<Found> {
+  const episodesWatched = toPositiveInt(
+    node['episodes_watched'] ?? node['watched_episodes'] ?? node['episodesWatched'] ?? node['plays'],
+  );
+  const runtimeMinutes = toPositiveInt(
+    node['runtime'] ?? node['runtime_minutes'] ?? node['runtimeMinutes'] ?? node['episode_runtime'],
+  );
+  const status = parseWatchStatus(
+    node['watch_status'] ?? node['user_status'] ?? node['decision'] ?? node['list'] ?? node['state'] ?? node['status'],
+  );
+  return {
+    ...(episodesWatched !== undefined ? { episodesWatched } : {}),
+    ...(runtimeMinutes !== undefined ? { runtimeMinutes } : {}),
+    ...(status !== undefined ? { status } : {}),
+  };
 }
 
 /**
@@ -294,6 +360,9 @@ function fromCsv(raw: string): readonly Found[] {
   const seasonColumn = columnOf('season', 'seasonnumber');
   const episodeColumn = columnOf('episode', 'episodenumber');
   const ratingColumn = columnOf('rating', 'score', 'userrating', 'myrating');
+  const episodesWatchedColumn = columnOf('episodeswatched', 'watchedepisodes', 'plays');
+  const runtimeColumn = columnOf('runtime', 'runtimeminutes', 'episoderuntime');
+  const statusColumn = columnOf('watchstatus', 'userstatus', 'decision', 'list', 'state', 'status');
 
   const found: Found[] = [];
   for (const line of lines.slice(1)) {
@@ -307,12 +376,18 @@ function fromCsv(raw: string): readonly Found[] {
     const seasonNumber = toPositiveInt(at(seasonColumn));
     const episodeNumber = toPositiveInt(at(episodeColumn));
     const stars = toStars(at(ratingColumn));
+    const episodesWatched = toPositiveInt(at(episodesWatchedColumn));
+    const runtimeMinutes = toPositiveInt(at(runtimeColumn));
+    const status = parseWatchStatus(at(statusColumn));
 
     found.push({
       ...(tmdbId !== undefined ? { tmdbId } : {}),
       ...(title !== undefined && title.length > 0 ? { title } : {}),
       ...(seasonNumber !== undefined ? { seasonNumber } : {}),
       ...(episodeNumber !== undefined ? { episodeNumber } : {}),
+      ...(episodesWatched !== undefined ? { episodesWatched } : {}),
+      ...(runtimeMinutes !== undefined ? { runtimeMinutes } : {}),
+      ...(status !== undefined ? { status } : {}),
       ...(stars !== undefined ? { stars } : {}),
     });
   }
@@ -337,12 +412,30 @@ function fromCsv(raw: string): readonly Found[] {
 function toJournal(
   found: readonly Found[],
   now: Date,
-): { journal: Journal; imported: number; skipped: number; missed: readonly string[] } {
+): {
+  journal: Journal;
+  imported: number;
+  skipped: number;
+  missed: readonly string[];
+  summary: ImportSummary;
+} {
   let journal = EMPTY_JOURNAL;
   let imported = 0;
   let skipped = 0;
   const seen = new Set<number>();
   const missed = new Set<string>();
+  const titles: string[] = [];
+  const perSeries = new Map<
+    number,
+    {
+      episodeKeys: Set<string>;
+      maxExplicit: number;
+      maxSeason: number;
+      maxEpisode: number;
+      runtimeMinutes: number | undefined;
+      status: 'completed' | 'dropped' | undefined;
+    }
+  >();
 
   for (const item of found) {
     if (item.tmdbId === undefined) {
@@ -356,6 +449,38 @@ function toJournal(
     }
     const key = journalKey(String(item.tmdbId));
 
+    let stat = perSeries.get(item.tmdbId);
+    if (stat === undefined) {
+      stat = {
+        episodeKeys: new Set<string>(),
+        maxExplicit: 0,
+        maxSeason: 0,
+        maxEpisode: 0,
+        runtimeMinutes: undefined,
+        status: undefined,
+      };
+      perSeries.set(item.tmdbId, stat);
+    }
+    if (item.episodesWatched !== undefined && item.episodesWatched > stat.maxExplicit) {
+      stat.maxExplicit = item.episodesWatched;
+    }
+    if (item.runtimeMinutes !== undefined && stat.runtimeMinutes === undefined) {
+      stat.runtimeMinutes = item.runtimeMinutes;
+    }
+    if (item.status !== undefined) {
+      stat.status = item.status;
+    }
+    if (item.seasonNumber !== undefined) {
+      const ep = item.episodeNumber ?? 1;
+      stat.episodeKeys.add(`${item.seasonNumber}:${ep}`);
+      if (item.seasonNumber > stat.maxSeason) {
+        stat.maxSeason = item.seasonNumber;
+        stat.maxEpisode = ep;
+      } else if (item.seasonNumber === stat.maxSeason && ep > stat.maxEpisode) {
+        stat.maxEpisode = ep;
+      }
+    }
+
     // Une meme serie revient souvent une fois par episode dans ces exports. On ne la
     // compte qu'une fois, mais on continue d'appliquer ses faits : le dernier episode
     // vu doit gagner, et c'est `setPosition` qui tranche.
@@ -364,27 +489,9 @@ function toJournal(
       imported += 1;
       journal = setWanted(journal, key, true, now);
 
-      // 🔴 **Le titre etait lu, puis jete pour les series effectivement reprises.**
-      //
-      // Constate au navigateur le 2026-08-11 : un journal sans instantane affiche « Tracked
-      // series » sur **chaque** carte de `/moi`, sans affiche. Un export TV Time de deux
-      // cents series produisait donc deux cents lignes identiques et anonymes — sur le
-      // premier ecran que voit quelqu'un qui vient d'arriver, c'est-a-dire au seul moment
-      // ou l'on decide si ca vaut le coup de rester.
-      //
-      // Le titre etait deja en main : il ne servait qu'a **nommer les series ecartees**
-      // ({@link ImportOutcome.missed}), ce qui etait la moitie de la regle *« on signale, on
-      // ne repare pas en silence »*. L'autre moitie est ici.
-      //
-      // ⚠️ **Le titre de l'export, pas celui du catalogue** — et c'est assume : il peut etre
-      // dans une autre langue, ou porter une variante. Il est **remplace** des l'ouverture de
-      // la fiche, ou `setSnapshot` ecrit celui du catalogue. Un nom approximatif vaut mieux
-      // que pas de nom ; c'est le meme arbitrage que le repli de traduction.
-      //
-      // Rien d'autre n'est pose : ni affiche, ni statut, ni nombre d'episodes. On n'invente
-      // pas ce que le fichier ne dit pas — l'instantane est un cache, pas une source.
       if (item.title !== undefined && item.title.length > 0) {
         journal = setSnapshot(journal, key, { title: item.title }, now);
+        if (titles.length < 4) titles.push(item.title);
       }
     }
 
@@ -404,7 +511,70 @@ function toJournal(
     }
   }
 
-  return { journal: asImported(journal), imported, skipped, missed: [...missed] };
+  let episodes = 0;
+  let estimatedMinutes = 0;
+  let completed = 0;
+  let dropped = 0;
+  for (const stat of perSeries.values()) {
+    const showEpisodes =
+      stat.maxExplicit > 0
+        ? stat.maxExplicit
+        : stat.episodeKeys.size > 1
+          ? stat.episodeKeys.size
+          : stat.episodeKeys.size === 1
+            ? Math.max(1, stat.maxEpisode)
+            : 0;
+    episodes += showEpisodes;
+    estimatedMinutes += showEpisodes * (stat.runtimeMinutes ?? DEFAULT_EPISODE_MINUTES);
+    if (stat.status === 'completed') completed += 1;
+    else if (stat.status === 'dropped') dropped += 1;
+  }
+
+  const summary: ImportSummary = {
+    series: imported,
+    episodes,
+    estimatedMinutes,
+    evenings: estimatedMinutes > 0 ? Math.max(1, Math.round(estimatedMinutes / MINUTES_PER_EVENING)) : 0,
+    completed,
+    dropped,
+    titles,
+  };
+
+  return { journal: asImported(journal), imported, skipped, missed: [...missed], summary };
+}
+
+function summarizeNative(native: Journal, now: Date): ImportSummary {
+  const entries = seriesEntries(native);
+  const tally = buildTally(native, now);
+  let completed = 0;
+  let dropped = 0;
+  let fallbackEpisodes = 0;
+  const titles: string[] = [];
+
+  for (const [, entry] of entries) {
+    if (entry.decision?.kind === 'completed' || completionCount(entry) > 0) completed += 1;
+    else if (entry.decision?.kind === 'abandoned') dropped += 1;
+    if (entry.snapshot?.title !== undefined && titles.length < 4) {
+      titles.push(entry.snapshot.title);
+    }
+    if (entry.position !== undefined) {
+      fallbackEpisodes += Math.max(1, entry.position.episodeNumber);
+    }
+  }
+
+  const episodes = tally.episodes > 0 ? tally.episodes : fallbackEpisodes;
+  const estimatedMinutes =
+    tally.minutes > 0 ? tally.minutes : episodes * DEFAULT_EPISODE_MINUTES;
+
+  return {
+    series: entries.length,
+    episodes,
+    estimatedMinutes,
+    evenings: estimatedMinutes > 0 ? Math.max(1, Math.round(estimatedMinutes / MINUTES_PER_EVENING)) : 0,
+    completed,
+    dropped,
+    titles,
+  };
 }
 
 /**
@@ -428,6 +598,7 @@ export function importForeign(raw: string, into: Journal, now: Date): ImportOutc
       imported: Object.keys(native.entries).length,
       skipped: 0,
       missed: [],
+      summary: summarizeNative(native, now),
     };
   }
 
@@ -449,6 +620,7 @@ export function importForeign(raw: string, into: Journal, now: Date): ImportOutc
         imported: built.imported,
         skipped: built.skipped,
         missed: built.missed,
+        summary: built.summary,
       };
     }
   }
@@ -461,11 +633,19 @@ export function importForeign(raw: string, into: Journal, now: Date): ImportOutc
       source: 'csv',
       imported: built.imported,
       skipped: built.skipped,
-        missed: built.missed,
+      missed: built.missed,
+      summary: built.summary,
     };
   }
 
   // Rien compris : on rend le journal **inchange**. Un import rate ne doit jamais
   // laisser l'utilisateur avec moins qu'avant.
-  return { journal: into, source: 'unreadable', imported: 0, skipped: 0, missed: [] };
+  return {
+    journal: into,
+    source: 'unreadable',
+    imported: 0,
+    skipped: 0,
+    missed: [],
+    summary: EMPTY_SUMMARY,
+  };
 }

@@ -23,6 +23,15 @@ const nextConfig: NextConfig = {
 
   poweredByHeader: false,
 
+  async redirects() {
+    return [
+      { source: '/tv-time-alternative', destination: '/convertir', permanent: true },
+      { source: '/alternative-tv-time', destination: '/convertir', permanent: true },
+      { source: '/fr/alternative-tv-time', destination: '/fr/convertir', permanent: true },
+      { source: '/fr/tv-time-alternative', destination: '/fr/convertir', permanent: true },
+    ];
+  },
+
   /**
    * Les en-tetes de securite — et l'arbitrage qu'ils imposent ici.
    *

@@ -31,7 +31,7 @@
 // ⚠️ Depuis `./i18n/engine` et non `./i18n` : seize composants **client** importent ce module
 // pour construire une adresse, et `./i18n` porte les deux dictionnaires. C'etait le plus gros
 // des chemins par lesquels toutes les langues arrivaient dans le navigateur (8.10).
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES, localeTag, type Locale } from './i18n/engine';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from './i18n/engine';
 
 /** Prefixe d'URL d'une langue. Vide pour la langue par defaut — voir en tete de module. */
 export function localePrefix(locale: Locale): string {
@@ -54,6 +54,18 @@ export function pathIn(path: string, locale: Locale): string {
 /** Chemin d'une page serie. Le seul endroit qui connaisse cette forme d'URL. */
 export function seriesPath(id: string, locale: Locale = DEFAULT_LOCALE): string {
   return pathIn(`/serie/${id}`, locale);
+}
+
+/**
+ * Parse a `/serie/[id]` parameter, accepting numeric IDs (`95480`) and readable
+ * slug URLs (`95480-slow-horses`) while rejecting traversal or invalid strings.
+ */
+export function parseSeriesParam(
+  raw: string,
+): { readonly id: string; readonly hasSlug: boolean } | undefined {
+  const match = /^([0-9]+)(?:-([a-z0-9-]+))?$/i.exec(raw);
+  if (match === null || match[1] === undefined) return undefined;
+  return { id: match[1], hasSlug: match[2] !== undefined };
 }
 
 /**
@@ -83,9 +95,9 @@ export function alternatesFor(
 } {
   const languages: Record<string, string> = {};
   for (const other of SUPPORTED_LOCALES) {
-    // La cle est l'etiquette complete (`en-US`), plus precise que la seule langue et
-    // acceptee partout.
-    languages[localeTag(other)] = pathIn(path, other);
+    // Generic ISO 639-1 language codes (`fr`, `en`) rather than region-locked
+    // `fr-FR` / `en-US`, so Belgian, Swiss, Canadian, UK, and AU readers match too.
+    languages[other] = pathIn(path, other);
   }
   languages['x-default'] = pathIn(path, DEFAULT_LOCALE);
 

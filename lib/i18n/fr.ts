@@ -196,6 +196,66 @@ export const FR = {
   'browse.genre.sciFi': 'SF & fantastique',
   'browse.genre.war': 'Guerre & politique',
   'browse.genre.western': 'Western',
+  'hubs.directoryTitle': 'Sélections de séries',
+  'hubs.directoryLede':
+    'Des collections prêtes à choisir selon votre temps et votre envie : séries terminées, formats courts, drames, policiers, SF ou diffusion en cours.',
+  'hubs.sectionTitle': 'Choisir par sélection',
+  'hubs.sectionSubtitle': 'Séries terminées, formats courts ou en cours de diffusion.',
+  'hubs.allLink': 'Toutes les sélections →',
+  'hubs.browseMore': 'Affiner cette sélection dans le catalogue →',
+  'hubs.otherTitle': 'Autres sélections',
+  'hubs.otherAria': 'Autres sélections de séries',
+  'hubs.emptyTitle': 'Sélection momentanément indisponible',
+  'hubs.emptyBody':
+    'Le catalogue ne répond pas pour cette sélection. Essayez de parcourir avec vos propres critères.',
+  'hub.short_completed.label': 'Formats courts terminés',
+  'hub.short_completed.title': 'Meilleures séries courtes terminées (25 min ou moins)',
+  'hub.short_completed.description':
+    'Séries terminées aux épisodes de 25 minutes ou moins : une vraie fin, un engagement léger et les notes par saison sur Voltface.',
+  'hub.short_completed.lede':
+    'Des séries finies aux épisodes courts (25 min ou moins) pour avancer vite sans s’engager pour six mois.',
+  'hub.completed_crime.label': 'Policier terminé',
+  'hub.completed_crime.title': 'Meilleures séries policières et thrillers terminés',
+  'hub.completed_crime.description':
+    'Enquêtes, polars et thrillers arrivés au bout : vérifiez la durée totale, la tenue saison par saison et où les regarder.',
+  'hub.completed_crime.lede':
+    'Des séries policières déjà terminées, classées par note, avec leur durée réelle avant de commencer.',
+  'hub.completed_scifi.label': 'SF & fantastique terminé',
+  'hub.completed_scifi.title': 'Meilleures séries de science-fiction et fantastique terminées',
+  'hub.completed_scifi.description':
+    'Séries de SF et de fantastique avec une fin connue : durée estimée, trajectoire des saisons et disponibilité streaming.',
+  'hub.completed_scifi.lede':
+    'Des mondes de science-fiction et de fantastique arrivés à terme — plus besoin d’attendre un renouvellement incertain.',
+  'hub.completed_drama.label': 'Drame terminé',
+  'hub.completed_drama.title': 'Meilleures séries dramatiques terminées à voir en entier',
+  'hub.completed_drama.description':
+    'Grands drames télévisés terminés : comparez le nombre d’épisodes, la durée en heures et la courbe de qualité sur Voltface.',
+  'hub.completed_drama.lede':
+    'Des drames complets du premier au dernier épisode, pour choisir en sachant exactement combien de temps ils demandent.',
+  'hub.completed_comedy.label': 'Comédie terminée',
+  'hub.completed_comedy.title': 'Meilleures séries comiques terminées',
+  'hub.completed_comedy.description':
+    'Comédies télévisées achevées, classées par note : durée totale, nombre d’épisodes et tenue sur la durée.',
+  'hub.completed_comedy.lede':
+    'Des comédies bouclées du début à la fin, prêtes à lancer sans craindre une annulation brutale.',
+  'hub.completed_animation.label': 'Animation terminée',
+  'hub.completed_animation.title': 'Meilleures séries d’animation terminées',
+  'hub.completed_animation.description':
+    'Séries animées et animes terminés : vérifiez le nombre de saisons, le temps total de visionnage et les plateformes.',
+  'hub.completed_animation.lede':
+    'Animation et séries animées complètes, avec le vrai compte d’épisodes et la courbe par saison.',
+  'hub.long_completed.label': 'Grandes séries terminées',
+  'hub.long_completed.title': 'Grandes séries terminées aux épisodes longs (46 min et plus)',
+  'hub.long_completed.description':
+    'Séries prestige et fresques terminées aux épisodes de 46 minutes ou plus : estimez vos soirées avant de vous lancer.',
+  'hub.long_completed.lede':
+    'Des séries achevées aux épisodes longs (46 min et plus) pour s’installer dans une grande histoire qui a une fin.',
+  'hub.currently_airing.label': 'En cours de diffusion',
+  'hub.currently_airing.title': 'Séries actuellement en cours de diffusion',
+  'hub.currently_airing.description':
+    'Les séries suivies qui diffusent de nouveaux épisodes en ce moment : dates de retour, statut réel et temps de rattrapage.',
+  'hub.currently_airing.lede':
+    'Ce qui diffuse vraiment aujourd’hui — pour suivre la cadence ou calculer le temps de rattrapage avant la suite.',
   'tags.title': 'Mes mots',
   // 🔴 « Rangés par vous, pour vous » était vrai jusqu'au 2026-08-17, et cesserait de l'être
   // en silence dès que quelqu'un accepte de les montrer. La phrase dit donc l'état réel, et
@@ -1039,7 +1099,13 @@ export const FR = {
   'progress.noKnownNext': 'Aucun épisode suivant connu.',
   'progress.noRemaining': 'Aucun épisode restant parmi les épisodes connus.',
   'progress.remainingEstimate': 'Temps restant estimé : {time}',
-  'series.slowHorses.titleSuffix': 'saison 6, épisodes et durée',
+  'series.slowHorses.title': '{title} : saison 6, épisodes et durée',
+  'series.metaTitle': '{title} : durée, épisodes et statut',
+  'series.metaDescription':
+    '{title} ({status}) : {seasons}, {episodes}{commitment}. Statut réel, temps de visionnage, trajectoire par saison et plateformes.',
+  'series.metaCommitment': ', ~{duration} ({evenings})',
+  'series.metaEvenings.one': '~{n} soirée',
+  'series.metaEvenings.other': '~{n} soirées',
   'series.slowHorses.description': 'Slow Horses : la saison 6 compte six épisodes. Retrouvez les dates Apple TV, la durée estimée de la série et votre point de reprise, sans spoiler.',
   'series.slowHorses.sectionTitle': 'Slow Horses : la saison 6 sans spoiler',
   'series.slowHorses.sectionBody': 'La saison 6 compte six épisodes, diffusés sur Apple TV du 16 septembre au 21 octobre 2026. C’est une suite, pas un nouveau point de départ : si vous avez terminé la saison 5, reprenez à S6E1. La durée estimée en haut de cette fiche concerne la série, pas seulement la saison 6.',
@@ -1156,9 +1222,12 @@ export const FR = {
   'backup.merged.other': 'Fusionné. Votre bibliothèque compte {n} séries.',
 
   // --- Reprendre un historique venu d'ailleurs ------------------------------
-  'convert.title': 'Reprendre votre historique',
+  'convert.metaTitle': 'Alternative à TV Time : importer votre export TV Time, Trakt ou Simkl',
+  'convert.metaDescription':
+    'Vous cherchez une alternative à TV Time ? Importez votre export TV Time, Trakt ou Simkl (JSON ou CSV) dans votre navigateur — gratuit, sans pub, sans compte obligatoire et réversible.',
+  'convert.title': 'Alternative à TV Time — reprendre votre historique',
   'convert.lede':
-    'TV Time a fermé le 15 juillet 2026, et vingt-six millions de personnes y ont perdu leur historique. Si vous en avez sauvé un fichier — de TV Time, Trakt, Simkl, ou d’ailleurs — vous pouvez le déposer ici.',
+    'TV Time a fermé le 15 juillet 2026. Si vous avez gardé un export TV Time, Trakt, Simkl ou un autre fichier JSON ou CSV, déposez-le ici pour retrouver vos séries dans votre navigateur — gratuit, sans pub et réversible.',
   'convert.aria': 'Import',
   'convert.pick': 'Choisir un fichier',
   'convert.local':
@@ -1182,6 +1251,71 @@ export const FR = {
   'convert.mergeTitle': 'L’import complète, il ne remplace pas',
   'convert.mergeBody':
     'Importer sur un appareil déjà utilisé n’efface rien de ce que vous y avez fait. Vous pouvez donc importer plusieurs fichiers à la suite.',
+  'convert.stepsTitle': 'Comment importer un export TV Time, Trakt ou Simkl',
+  'convert.step1.name': 'Récupérez votre fichier d’export',
+  'convert.step1.text':
+    'Exportez vos données depuis TV Time (archive RGPD), Trakt, Simkl ou un tableur contenant une colonne d’identifiant TMDB (JSON ou CSV).',
+  'convert.step2.name': 'Déposez le fichier ci-dessus',
+  'convert.step2.text':
+    'Cliquez sur « Choisir un fichier » : Voltface lit le fichier localement dans votre navigateur, sans inscription obligatoire, et fusionne avec votre bibliothèque existante.',
+  'convert.step3.name': 'Vérifiez votre bilan et ouvrez votre bibliothèque',
+  'convert.step3.text':
+    'Téléchargez ou copiez le bilan de votre export, vérifiez les titres éventuellement ignorés faute d’identifiant TMDB, puis reprenez vos séries dans votre bibliothèque.',
+  'convert.compareTitle': 'Voltface face aux autres alternatives à TV Time',
+  'convert.compareIntro':
+    'Un comparatif direct avec TV Time, Trakt, Simkl et Serializd sur ce qui compte pour ne plus perdre dix ans d’historique.',
+  'convert.compare.criterion': 'Critère',
+  'convert.compare.row.free': 'Gratuit et sans publicité',
+  'convert.compare.row.portability': 'Import & export ouverts (sans verrouillage)',
+  'convert.compare.row.noAccount': 'Utilisable sans compte',
+  'convert.compare.row.bilingual': 'Interface complète en français et anglais',
+  'convert.compare.row.decision': 'Statut réel, durée totale et décrochage avant de lancer',
+  'convert.compare.voltface.free': 'Oui, gratuit et sans pub',
+  'convert.compare.tvtime.free': 'Fermé (juillet 2026)',
+  'convert.compare.trakt.free': 'Freemium (VIP payant)',
+  'convert.compare.simkl.free': 'Freemium (VIP payant)',
+  'convert.compare.serializd.free': 'Gratuit (option soutien)',
+  'convert.compare.voltface.portability': 'Import JSON/CSV + export JSON et CSV complet',
+  'convert.compare.tvtime.portability': 'Export uniquement avant fermeture',
+  'convert.compare.trakt.portability': 'Export complet lié au VIP / API',
+  'convert.compare.simkl.portability': 'Import et export disponibles',
+  'convert.compare.serializd.portability': 'Export limité',
+  'convert.compare.voltface.noAccount': 'Oui, local d’abord dans le navigateur',
+  'convert.compare.tvtime.noAccount': 'Compte obligatoire',
+  'convert.compare.trakt.noAccount': 'Compte obligatoire',
+  'convert.compare.simkl.noAccount': 'Compte obligatoire',
+  'convert.compare.serializd.noAccount': 'Compte obligatoire',
+  'convert.compare.voltface.bilingual': 'Oui (FR et EN complets)',
+  'convert.compare.tvtime.bilingual': 'Multilingue',
+  'convert.compare.trakt.bilingual': 'Principalement anglais',
+  'convert.compare.simkl.bilingual': 'Principalement anglais',
+  'convert.compare.serializd.bilingual': 'Anglais uniquement',
+  'convert.compare.voltface.decision': 'Oui : mois d’attente, heures totales, courbe par saison',
+  'convert.compare.tvtime.decision': 'Suivi basique',
+  'convert.compare.trakt.decision': 'Suivi basique',
+  'convert.compare.simkl.decision': 'Suivi basique',
+  'convert.compare.serializd.decision': 'Suivi et critiques',
+  'convert.summary.title': 'Bilan de ton export',
+  'convert.summary.subtitle': 'Calculé dans ton navigateur, sans compte requis.',
+  'convert.summary.series': 'Séries importées',
+  'convert.summary.episodes': 'Épisodes relevés',
+  'convert.summary.watchTime': 'Temps estimé',
+  'convert.summary.evenings.one': '~{n} soirée',
+  'convert.summary.evenings.other': '~{n} soirées',
+  'convert.summary.completedDropped': 'Terminées / abandonnées',
+  'convert.summary.completedDroppedValue': '{completed} terminées · {dropped} abandonnées',
+  'convert.summary.noEpisodes': 'Position non fournie',
+  'convert.summary.copy': 'Copier le bilan',
+  'convert.summary.copied': 'Bilan copié.',
+  'convert.summary.download': 'Télécharger la carte (PNG)',
+  'convert.summary.downloaded': 'Carte PNG enregistrée.',
+  'convert.summary.openLibrary': 'Ouvrir ma bibliothèque →',
+  'convert.summary.shareLine':
+    'Mon export de séries sur Voltface : {series} séries, {episodes} épisodes ({time}, {evenings}), {completed} terminées · {dropped} abandonnées — {url}',
+  'convert.summary.shareLineShort':
+    'Mon export de séries sur Voltface : {series} séries importées ({completed} terminées · {dropped} abandonnées) — {url}',
+  'convert.summary.cardCaption': 'Bilan de ton export de séries',
+  'convert.summary.cardIncluding': 'Dont : {titles}',
 
   // --- Calendrier ----------------------------------------------------------
   'calendar.aria': 'Calendrier',

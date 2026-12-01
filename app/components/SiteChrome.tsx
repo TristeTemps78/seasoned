@@ -242,9 +242,12 @@ export function SiteChrome({ locale, Messages, children }: {
                 ceux qui cherchent ou remettre leur historique n'ont, par definition,
                 pas encore de bibliotheque. Et un moteur ne trouve une page que si
                 quelque chose y mene — c'est la lecon de l'audit SEO du 2026-08-01. */}
-            <p>
+            <p className="flex flex-wrap gap-x-4">
               <Link href={pathIn('/convertir', locale)} className="tap-line hover:text-(--color-text)">
                 {t(locale, 'nav.convert')}
+              </Link>
+              <Link href={pathIn('/selections', locale)} className="tap-line hover:text-(--color-text)">
+                {t(locale, 'hubs.directoryTitle')}
               </Link>
             </p>
             {/* Les trois pages que la loi exige d'atteindre. Dans le pied de page et

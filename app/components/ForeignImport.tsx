@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { useJournal } from '@/app/journal/useJournal';
 import { useT } from '@/app/i18n/LocaleProvider';
+import { ImportSummaryCard } from '@/app/components/ImportSummaryCard';
 import { importForeign, type ImportOutcome } from '@/src/domain/import';
 
 /** Au-dela, le fichier n'est plus un export de series : on refuse avant de lire. */
@@ -86,35 +87,39 @@ export function ForeignImport() {
       ) : null}
 
       {outcome !== undefined ? (
-        <div aria-live="polite" className="space-y-1 text-sm">
+        <div aria-live="polite" className="space-y-4 text-sm">
           {outcome.source === 'unreadable' ? (
             <p className="text-(--color-warn)">{t('convert.unreadable')}</p>
           ) : (
             <>
-              <p className="text-(--color-live)">
-                {tn('convert.imported', outcome.imported)}
-              </p>
-              {/* Dire ce qui manque, et pourquoi. C'est la partie du message qui
-                  empeche quelqu'un d'effacer son fichier source trop vite. */}
-              {outcome.skipped > 0 ? (
-                <p className="text-(--color-muted)">
-                  {tn('convert.skipped', outcome.skipped)}
+              <div className="space-y-1">
+                <p className="text-(--color-live)">
+                  {tn('convert.imported', outcome.imported)}
                 </p>
-              ) : null}
-              {/* 🔴 **Lesquelles.** Le nombre seul est un silence poli : personne ne peut
-                  rattraper a la main ce qu'il ne sait pas nommer, et la regle du projet est
-                  « on signale, on ne repare jamais en silence ». Le titre etait deja lu par
-                  l'import et simplement jete. */}
-              {outcome.missed.length > 0 ? (
-                <details className="text-(--color-muted)">
-                  <summary className="cursor-pointer">{t('convert.missedTitle')}</summary>
-                  <ul className="mt-1 list-inside list-disc">
-                    {outcome.missed.map((title) => (
-                      <li key={title}>{title}</li>
-                    ))}
-                  </ul>
-                </details>
-              ) : null}
+                {/* Dire ce qui manque, et pourquoi. C'est la partie du message qui
+                    empeche quelqu'un d'effacer son fichier source trop vite. */}
+                {outcome.skipped > 0 ? (
+                  <p className="text-(--color-muted)">
+                    {tn('convert.skipped', outcome.skipped)}
+                  </p>
+                ) : null}
+                {/* 🔴 **Lesquelles.** Le nombre seul est un silence poli : personne ne peut
+                    rattraper a la main ce qu'il ne sait pas nommer, et la regle du projet est
+                    « on signale, on ne repare jamais en silence ». Le titre etait deja lu par
+                    l'import et simplement jete. */}
+                {outcome.missed.length > 0 ? (
+                  <details className="text-(--color-muted)">
+                    <summary className="cursor-pointer">{t('convert.missedTitle')}</summary>
+                    <ul className="mt-1 list-inside list-disc">
+                      {outcome.missed.map((title) => (
+                        <li key={title}>{title}</li>
+                      ))}
+                    </ul>
+                  </details>
+                ) : null}
+              </div>
+
+              {outcome.imported > 0 ? <ImportSummaryCard summary={outcome.summary} /> : null}
             </>
           )}
         </div>
